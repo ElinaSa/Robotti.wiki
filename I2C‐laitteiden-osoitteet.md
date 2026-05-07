@@ -4,7 +4,7 @@ I2C eli Inter-Integrated Circuit on sarjaliikenneväylä, jonka avulla mikrokont
 
 ## Laitteen I2C-osoitteen selvittäminen
 
-Kun slave-laite (esim. sensori) on liitetty masteriin (esim. Arduino) ja master kytketty USB-kaapelilla tietokoneeseen, ajetaan Arduino IDE -ohjelmassa alla oleva koodi. Serial Monitor näyttää löydetyn I2C laitteen osoitteen (esim. 0x0F).
+Kun slave-laite (esim. sensori) on liitetty masteriin (esim. Arduino) ja master kytketty USB-kaapelilla tietokoneeseen, ajetaan alla oleva koodi Arduino IDE -ohjelmassa . Serial Monitor näyttää löydetyn I2C laitteen osoitteen (esim. 0x0F).
 
 
 ```C++
