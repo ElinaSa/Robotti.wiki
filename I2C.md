@@ -1,8 +1,6 @@
-# I2C
+**I2C** eli Inter-Integrated Circuit on sarjaliikenneväylä, jonka avulla mikrokontrollerit ja oheislaitteet voivat kommunikoida `SDA` (Serial Data) ja `SCL` (Serial Clock) -linjojen kautta. Usean laitteen ohjaamiseen tarvitaan vain kaksi johtoa. Laitteet tunnistetaan yksilöllisen osoitteen (I2C address) perusteella.
 
-I2C eli Inter-Integrated Circuit on sarjaliikenneväylä, jonka avulla mikrokontrollerit ja oheislaitteet voivat kommunikoida SDA (Serial Data) ja SCL (Serial Clock) -linjojen kautta. Usean laitteen ohjaamiseen tarvitaan vain kaksi johtoa. Laitteet tunnistetaan yksilöllisen osoitteen (I2C address) perusteella.
-
-## Laitteen I2C-osoitteen selvittäminen
+# Laitteen I2C-osoitteen selvittäminen
 
 Kun slave-laite (esim. sensori) on liitetty masteriin (esim. Arduino) ja master kytketty USB-kaapelilla tietokoneeseen, ajetaan alla oleva koodi Arduino IDE -ohjelmassa . Serial Monitor näyttää löydetyn I2C laitteen osoitteen (esim. 0x0F).
 
@@ -57,7 +55,7 @@ void loop() {
 
 ```
 
-## Projektiin käytettyjen laitteiden osoitteet
+# Projektiin käytettyjen laitteiden osoitteet
 
 | Laite | I2C-osoite |
 |---|---|
