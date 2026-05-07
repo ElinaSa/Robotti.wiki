@@ -4,9 +4,9 @@
 |---|---|---|
 Mikrokontrolleri | Adafruit HUZZAH32 - ESP32 Feather 
 Moottoriohjain | Grove I2C Motor Driver |  L298P v1.8
-Moottorit 2 kpl| 
+DC Moottorit 2 kpl| Dagu robot | DG01D 48:1 Mini DC Gearbox
 Linjasensorit 2 kpl | SparkFun RedBot Sensor - Line Follower | QRE1113 Analog Line Sensor
 Gyroskooppi | Grove - 6-Axis Accelorometer&Gyroscope | v1.0
-Runko | Sparkfun
+Runko | SparkFun micro:bot Kit | Muoviosia yms. sovelletusti 
 
 
