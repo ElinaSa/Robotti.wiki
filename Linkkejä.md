@@ -1,0 +1,1 @@
+[Random Nerd Tutorials I2C skanneri](https://randomnerdtutorials.com/esp32-i2c-scanner-arduino/)
