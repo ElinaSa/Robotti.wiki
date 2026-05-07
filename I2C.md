@@ -60,3 +60,4 @@ void loop() {
 | Laite | I2C-osoite |
 |---|---|
 Moottoriohjain | 0x0F
+Gyroskooppi | 0x6A (laitteessa ilmoitettu)
