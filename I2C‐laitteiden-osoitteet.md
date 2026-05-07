@@ -57,3 +57,8 @@ void loop() {
 
 ```
 
+## Projektiin käytettyjen laitteiden osoitteet
+
+| Laite | I2C-osoite |
+|---|---|
+Moottoriohjain | 0x0F
