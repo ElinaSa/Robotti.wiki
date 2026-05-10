@@ -10,7 +10,7 @@ Gyroskooppi | 0x6A
 
 # Laitteen I2C-osoitteen selvittäminen
 
-Usein laitteeseen on jo itseensä merkitty sen käyttämä I2C-osoite. Jos näin ei ole, osoitteen voi selvittää alla olevan ohjeen avulla .
+Usein laitteeseen on jo itseensä merkitty sen käyttämä I2C-osoite. Jos näin ei ole, osoitteen voi selvittää alla olevan ohjeen avulla.
 
 Kun slave-laite (esim. sensori) on liitetty masteriin (esim. Arduino) ja master kytketty USB-kaapelilla tietokoneeseen, ajetaan alla oleva koodi Arduino IDE -ohjelmassa . Serial Monitor näyttää löydetyn I2C-laitteen osoitteen (esim. 0x0F).
 
