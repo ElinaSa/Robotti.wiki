@@ -1,8 +1,18 @@
-**I2C** eli Inter-Integrated Circuit on sarjaliikenneväylä, jonka avulla mikrokontrollerit ja oheislaitteet voivat kommunikoida `SDA` (Serial Data) ja `SCL` (Serial Clock) -linjojen kautta. Usean laitteen ohjaamiseen tarvitaan vain kaksi johtoa. Laitteet tunnistetaan yksilöllisen osoitteen (I2C address) perusteella.
+**I2C** eli Inter-Integrated Circuit on sarjaliikenneväylä, jonka avulla mikrokontrollerit (master) ja oheislaitteet (slave) voivat kommunikoida `SDA` (Serial Data) ja `SCL` (Serial Clock) -linjojen kautta. Usean laitteen ohjaamiseen tarvitaan vain kaksi johtoa. Laitteet tunnistetaan yksilöllisen osoitteen (I2C address) perusteella.
+
+# Projektiin käytettyjen laitteiden I2C-osoitteet
+
+| Laite | I2C-osoite |
+|---|---|
+Moottoriohjain | 0x0F
+Gyroskooppi | 0x6A 
+
 
 # Laitteen I2C-osoitteen selvittäminen
 
-Kun slave-laite (esim. sensori) on liitetty masteriin (esim. Arduino) ja master kytketty USB-kaapelilla tietokoneeseen, ajetaan alla oleva koodi Arduino IDE -ohjelmassa . Serial Monitor näyttää löydetyn I2C laitteen osoitteen (esim. 0x0F).
+Usein laitteeseen on jo itseensä merkitty sen käyttämä I2C-osoite. Jos näin ei ole, osoitteen voi selvittää alla olevan ohjeen avulla .
+
+Kun slave-laite (esim. sensori) on liitetty masteriin (esim. Arduino) ja master kytketty USB-kaapelilla tietokoneeseen, ajetaan alla oleva koodi Arduino IDE -ohjelmassa . Serial Monitor näyttää löydetyn I2C-laitteen osoitteen (esim. 0x0F).
 
 
 ```C++
@@ -55,9 +65,3 @@ void loop() {
 
 ```
 
-# Projektiin käytettyjen laitteiden osoitteet
-
-| Laite | I2C-osoite |
-|---|---|
-Moottoriohjain | 0x0F
-Gyroskooppi | 0x6A (laitteessa ilmoitettu)
