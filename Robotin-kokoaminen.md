@@ -1,4 +1,10 @@
-# Robotin osat
+# Sparkfun robotin kokoaminen
+
+Alkuperäisen Sparkfun robotin kokoamisen ohjeet [(micro:bot Kit Experiment Guide)](https://learn.sparkfun.com/tutorials/microbot-kit-experiment-guide/assembling-your-robot)
+
+Tässä projektissa ohjetta sovelletaan melko lailla, sillä käytettävät laitteet poikkeavat micro:botin rakentamisesta ja aivan kaikkia rungon osia ei ollut saatavilla.
+
+## Robottiin käytetyt osat
 
 | Laite | Nimi | Tyyppi |
 |---|---|---|
