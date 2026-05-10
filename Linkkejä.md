@@ -6,6 +6,8 @@
 
 [Moottoriohjain](https://wiki.seeedstudio.com/Grove-I2C-Motor-Driver-L298P/#tech-support--product-discussion)
 
+[Moottoriohjaimen esimerkkikoodia](https://github.com/Seeed-Studio/Grove_I2C_Motor_Driver_v1_3/tree/master)
+
 [Linjasensorit](https://www.sparkfun.com/sparkfun-redbot-sensor-line-follower.html)
 
 [Gyroskooppi](https://wiki.seeedstudio.com/Grove-6-Axis_AccelerometerAndGyroscope/)
