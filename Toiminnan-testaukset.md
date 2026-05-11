@@ -18,7 +18,35 @@ void loop() {
 
 # Moottoriohjain, moottorien toiminta
 
-Testattu erikseen kummankin moottorin kulku eteenpäin ja taaksepäin
+Testattu erikseen kummankin moottorin kulku eteenpäin ja taaksepäin, esimerkkikoodi all.
+
+```C++
+
+#include <Wire.h>
+
+#include "Grove_I2C_Motor_Driver.h" 
+
+#define I2C_ADDRESS 0x0f /* Grove I2C Motor Driver */
+
+void setup() {   
+    Serial.begin(115200); // Sarjaliikenne aukaistaan
+    delay(5000); // Odotetaan että yhteys muodostuu
+    Serial.println("Käynnistetään...");
+    Wire.begin(); // Alustaa I2C-väylän
+    Motor.begin(I2C_ADDRESS); // Alustaa moottoriohjaimen
+    Serial.println("Kaikki alustettu...");
+}
+
+void loop() {
+    // Suunta eteenpäin MOTOR1
+    Motor.speed(MOTOR1, 100);
+    Serial.println("Vasen moottori Eteenpäin");
+    delay(500);
+    // Stop MOTOR1
+    Serial.println("Stop");
+    Motor.stop(MOTOR1);
+    delay(1000);    
+}
 
 Moottori 1, vasen moottori, eteenpäin toimii moitteettomasti
 Moottori 2, oikea moottori, vetää takaperin 
