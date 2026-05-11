@@ -1,3 +1,22 @@
+# ESP32 yhteys
+
+ESP32:n suositeltu standardinopeus on 115200 baudia.
+Hieman hitaan käynnistymisen vuoksi aloitukseen on lisätty viivettä, jolloin myös setupin Serial.println saadaan toimimaan.
+
+```C+
+void setup() {   
+    Serial.begin(115200);
+    delay(5000); //Odotetaan että yhteys muodostuu
+    Serial.println("Käynnistetään...");
+}
+
+void loop() {
+   Serial.println("Toimii");
+   delay(1000);
+}
+```
+
+
 # Moottoriohjain, kääntyminen
 
 Roboin kääntymistä kokeilin alla olevalla koodilla
