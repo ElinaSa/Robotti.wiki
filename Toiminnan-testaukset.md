@@ -3,6 +3,34 @@
 Saadakseni linjasensoreille mahdollisimman luotettavat arvot mustalle ja valkoiselle pohjalle testasin kumpaakin sensoria erikseen kahdella eri valkoisella pohjalla sekä kolmella eri mustalla pohjalla. Käytetyt valkoiset pohjat olivat himmeähkö hieman taitetun valkoinen pöytätaso (alusta 1) ja puolikiiltävä puhtaan valkoinen tulostuskartonki (alusta 2). Mustia pohjia olivat matta askartelukartonki (alusta 3) , puolikiiltävä harmaanmusta jätesäkki (alusta 4) sekä kiiltävä, mutta naarmuuntunut pöytätaso (alusta 5). 
 Erilaiset pinnat antoivat hieman erilaisia tuloksia. Valkoisen pienimmät arvot tulivat taitetun valkoisella alustalla ja arvot olivat suurempia kiiltävämmällä puhtaan valkoisella. Mustan pienimmät arvot tulivat kiiltävällä tasolla ja suurimmat puolikiiltävällä harmaanmustalla muovilla. Tulosten otanta on tehty ottamalla kuvakaappaus Serial Monitorin sillä hetkellä näkyvissä olevista luvuista.
 
+## Testikoodi
+
+Vasen linjasensori
+```C++
+void setup() {   
+    Serial.begin(115200);
+    pinMode(27, INPUT);
+}
+
+void loop() {
+    int sensorData = analogRead(27);
+    Serial.println(sensorData);     
+}
+```
+
+Oikea linjasensori
+```C++
+void setup() {   
+    Serial.begin(115200);
+    pinMode(33, INPUT);
+}
+
+void loop() {
+    int sensorData = analogRead(33);
+    Serial.println(sensorData);     
+}
+```
+
 ## Testitulokset
 
 ### Valkoinen
@@ -18,7 +46,7 @@ oikea pin 33| valkoinen 2 | 19 arvoa | 2841 | 2911
 
 ### Musta
 
-**Mustan arvot välillä 3658 - 4063**
+**Mustan arvot ovat välillä 3658 - 4063**
 
 | Sensori | alusta | otanta | pienin arvo | suurin arvo |
 |---|---|---|---|---|
