@@ -1,7 +1,7 @@
 # ESP32 yhteys
 
 ESP32:n suositeltu standardinopeus on 115200 baudia.
-Hieman hitaan käynnistymisen vuoksi aloitukseen on lisätty viivettä, jolloin myös setupin Serial.println saadaan toimimaan.
+Laudan hieman hitaan käynnistymisen vuoksi aloitukseen on lisätty viivettä, jolloin myös setupin Serial.println saadaan toimimaan.
 
 ```C++
 void setup() {   
