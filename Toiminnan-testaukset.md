@@ -18,7 +18,7 @@ void loop() {
 
 # Moottoriohjain, moottorien toiminta
 
-Testattu erikseen kummankin moottorin kulku eteenpäin ja taaksepäin, esimerkkikoodi all.
+Testattu erikseen kummankin moottorin kulku eteenpäin ja taaksepäin, esimerkkikoodi on moottorin 1 eteenpäin kulun testaus.
 
 ```C++
 
@@ -47,9 +47,11 @@ void loop() {
     Motor.stop(MOTOR1);
     delay(1000);    
 }
+```
 
-Moottori 1, vasen moottori, eteenpäin toimii moitteettomasti
-Moottori 2, oikea moottori, vetää takaperin 
+**Moottori 1, vasen moottori** eteenpäin toimii moitteettomasti suunta-arvolla 100.
+
+**Moottori 2, oikea moottori** vetää takaperin suunta-arvolla 100. -> Moottorit on asennettu peilikuvina, jolloin toisella moottorilla on arvolla 100 eri pyörimissuunta kuin ensimmäisellä. Korjaus tehdään joko vaihtamalla toisen moottorin pyörimissuunta koodissa asettamalla arvo miinusmerkkiseksi tai vaihtamalla moottorin johdot ristiin. Päädyin selkeyden vuoksi vaihtamaan johtojen paikkaa, jolloin molempien moottoreiden pitäisi positiivisella luvulla pyöriä eteenpäin.
 
 # Moottoriohjain, kääntyminen
 
