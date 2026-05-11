@@ -16,7 +16,7 @@ void loop() {
 }
 ```
 
-# Moottoriohjain, moottorien kulkusuunnat
+# Moottoriohjain ja moottorit
 
 ## Erilliset pyörimissuuntien kokeilut
 
@@ -58,7 +58,7 @@ void loop() {
 Moottorit on asennettu peilikuvina, jolloin toisella moottorilla on arvolla 100 eri pyörimissuunta kuin ensimmäisellä. Korjaus tehdään joko vaihtamalla toisen moottorin pyörimissuunta koodissa asettamalla arvo miinusmerkkiseksi tai vaihtamalla moottorin johdot ristiin. 
 Selkeyden vuoksi vaihdoin johtojen paikkaa, jolloin molempien moottoreiden pitäisi positiivisella luvulla pyöriä eteenpäin. Vaihdon jälkeen toisella testauskerralla myös oikea moottori pyörittää rengasta oikeaan suuntaan.
 
-# Kulkeminen suoraan 
+## Kulkeminen suoraan 
 
 1. Testataan kulkeeko robotti suoraan, jos molemmille moottoreille annetaan nopeudeksi 100. Ensimmäisellä testikerralla vaikuttaa oikean puoleinen moottori melko hallitsevalta.
 
@@ -71,7 +71,7 @@ Selkeyden vuoksi vaihdoin johtojen paikkaa, jolloin molempien moottoreiden pitä
 5. kerta toden sanoo, ehkä. Vasemman arvo on 110 ja oikean 100, robotti kulkee melko lailla suoraan. Pientä epävakautta on, mutta osansa siinä voi olla myös epätasaisella lattiapinnalla. Suunta on siis kutakuinkin oikea, mutta kulku on hieman nykivää.
 
 
-# Moottoriohjain, kääntyminen
+## Moottoriohjain, kääntyminen
 
 Roboin kääntymistä kokeilin alla olevalla koodilla
  ```C++
