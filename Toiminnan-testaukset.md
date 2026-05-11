@@ -16,9 +16,12 @@ void loop() {
 }
 ```
 
-# Moottoriohjain, moottorien toiminta
+# Moottoriohjain, moottorien kulkusuunnat
 
-Testattu erikseen kummankin moottorin kulku eteenpäin ja taaksepäin, esimerkkikoodi on moottorin 1 eteenpäin kulun testaus.
+## Erilliset pyörimissuuntien kokeilut
+
+Testattu erikseen kummankin moottorin kulku eteenpäin, esimerkkikoodi on moottorin 1 eteenpäin kulun testaus. 
+Huom! Kun testataan vain toisen moottorin toimintaa, robotti tekee pyörähdyksen koska toinen rengas ei liiku lainkaan.
 
 ```C++
 
@@ -49,9 +52,16 @@ void loop() {
 }
 ```
 
-**Moottori 1, vasen moottori** eteenpäin toimii moitteettomasti suunta-arvolla 100.
+**Moottori 1, vasen moottori** eteenpäin toimii moitteettomasti suunta-arvolla 100 jo ensimmäisellä testikerralla.
 
-**Moottori 2, oikea moottori** vetää takaperin suunta-arvolla 100. -> Moottorit on asennettu peilikuvina, jolloin toisella moottorilla on arvolla 100 eri pyörimissuunta kuin ensimmäisellä. Korjaus tehdään joko vaihtamalla toisen moottorin pyörimissuunta koodissa asettamalla arvo miinusmerkkiseksi tai vaihtamalla moottorin johdot ristiin. Päädyin selkeyden vuoksi vaihtamaan johtojen paikkaa, jolloin molempien moottoreiden pitäisi positiivisella luvulla pyöriä eteenpäin.
+**Moottori 2, oikea moottori** vetää takaperin ensimmäisessä testissä suunta-arvolla 100.
+Moottorit on asennettu peilikuvina, jolloin toisella moottorilla on arvolla 100 eri pyörimissuunta kuin ensimmäisellä. Korjaus tehdään joko vaihtamalla toisen moottorin pyörimissuunta koodissa asettamalla arvo miinusmerkkiseksi tai vaihtamalla moottorin johdot ristiin. 
+Selkeyden vuoksi vaihdoin johtojen paikkaa, jolloin molempien moottoreiden pitäisi positiivisella luvulla pyöriä eteenpäin. Vaihdon jälkeen toisella testauskerralla myös oikea moottori pyörittää rengasta oikeaan suuntaan.
+
+# Kulkeminen suoraan 
+
+Testataan kulkeeko robotti suoraan, jos molemmille moottoreille annetaan nopeudeksi sama arvo.
+
 
 # Moottoriohjain, kääntyminen
 
