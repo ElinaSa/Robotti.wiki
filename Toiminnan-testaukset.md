@@ -16,6 +16,12 @@ void loop() {
 }
 ```
 
+# Moottoriohjain, moottorien toiminta
+
+Testattu erikseen kummankin moottorin kulku eteenpäin ja taaksepäin
+
+Moottori 1, vasen moottori, eteenpäin toimii moitteettomasti
+Moottori 2, oikea moottori, vetää takaperin 
 
 # Moottoriohjain, kääntyminen
 
