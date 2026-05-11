@@ -1,3 +1,41 @@
+# Moottoriohjain, kääntyminen
+
+Roboin kääntymistä kokeilin alla olevalla koodilla
+ ```C++
+#include <Wire.h>
+
+#include "Grove_I2C_Motor_Driver.h" 
+
+#define I2C_ADDRESS 0x0f /* Grove I2C Motor Driver */
+
+void setup() {   
+    Wire.begin(); 
+    Serial.begin(115200);
+    Motor.begin(I2C_ADDRESS);
+}
+
+void loop() {
+    // Set speed of MOTOR1, Clockwise, speed: -100~100
+    Motor.speed(MOTOR1, 50);
+    Serial.println("Motor 1");
+    // Set speed of MOTOR2, Anticlockwise
+    Motor.speed(MOTOR2, -70);
+    Serial.println("Motor 2");
+    delay(5000);
+    // Change speed and direction of MOTOR1
+    Motor.speed(MOTOR1, -100);
+    // Change speed and direction of MOTOR2
+    Motor.speed(MOTOR2, 100);
+    delay(5000);
+    // Stop MOTOR1 and MOTOR2
+    Serial.println("Stop");
+    Motor.stop(MOTOR1);
+    Motor.stop(MOTOR2);
+    
+}
+```
+
+
 # Linjasensoreiden arvojen selvitys
 
 Saadakseni linjasensoreille mahdollisimman luotettavat arvot mustalle ja valkoiselle pohjalle testasin kumpaakin sensoria erikseen kahdella eri valkoisella pohjalla sekä kolmella eri mustalla pohjalla. Käytetyt valkoiset pohjat olivat himmeähkö hieman taitetun valkoinen pöytätaso (alusta 1) ja puolikiiltävä puhtaan valkoinen tulostuskartonki (alusta 2). Mustia pohjia olivat matta askartelukartonki (alusta 3) , puolikiiltävä harmaanmusta jätesäkki (alusta 4) sekä kiiltävä, mutta naarmuuntunut pöytätaso (alusta 5). 
