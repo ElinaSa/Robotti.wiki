@@ -60,7 +60,15 @@ Selkeyden vuoksi vaihdoin johtojen paikkaa, jolloin molempien moottoreiden pitä
 
 # Kulkeminen suoraan 
 
-Testataan kulkeeko robotti suoraan, jos molemmille moottoreille annetaan nopeudeksi sama arvo.
+1. Testataan kulkeeko robotti suoraan, jos molemmille moottoreille annetaan nopeudeksi 100. Ensimmäisellä testikerralla vaikuttaa oikean puoleinen moottori melko hallitsevalta.
+
+2. Vaihdetaan vasemman moottorin nopeudeksi 150. Nyt näyttää vasen hallitsevan hieman enemmän.
+
+3. Säädetään vasemman arvoa pienemmäksi, nyt 120. Vasen edelleen hieman hallitsevampi.
+
+4. Tiputetaan vasemman arvoksi 105. Oikea ottaa taas vienosti hallinnan.
+
+5. kerta toden sanoo, ehkä. Vasemman arvo on 110 ja oikean 100, robotti kulkee melko lailla suoraan. Pientä epävakautta on, mutta osansa siinä voi olla myös epätasaisella lattiapinnalla. Suunta on siis kutakuinkin oikea, mutta kulku on hieman nykivää.
 
 
 # Moottoriohjain, kääntyminen
