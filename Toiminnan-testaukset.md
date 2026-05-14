@@ -107,6 +107,145 @@ void loop() {
     
 }
 ```
+# Robotin ohjaaminen webbiyhteydellä
+
+## Yksinkertainen ohjaus selaimen avulla
+
+Html-koodin avulla loin eri toiminnoille selaimeen napit, joilla robotin saa kulkemaan eteen- ja taaksepäin, pysähtymään sekä kääntymään oikealle ja vasemmalle. Wifi-yhteyksiin valitaan oikea olemassa oleva verkko salasanoineen, jolloin selaimen saa auki samassa verkossa olevalla tietokoneella tai älypuhelimella. ESP32 on yhdistetty tietokoneelle USB-kaapelilla ja porttina on COM3.
+
+```C++
+// Kirjastot
+#include <WiFi.h> // verkkoyhteys
+#include <WebServer.h> // palvelin ja ohjaus
+#include <Wire.h> // I2C-kommunikointi
+#include "Grove_I2C_Motor_Driver.h" // moottoriohjaus I2C-väylän kautta
+
+// WiFin yhteydet
+const char* ssid = "xxx"; // valittu verkko 
+const char* password = "xxx"; // tähän oikea salasana
+
+WebServer server(80);
+
+#define I2C_ADDRESS 0x0f // Grove I2C Motor Driver //
+
+// HTML
+const char index_html[] PROGMEM = R"rawliteral(
+  <!DOCTYPE HTML>
+  <html>
+        <head>
+            <title>ESP Input Form</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+        </head>
+        <body>
+            <text>Aja</text>
+            <form action="/roboGO">
+                <input type="submit" value="ROBO GO">
+            </form><br>
+             <text>Peruuta</text>
+            <form action="/roboBACK">
+                <input type="submit" value="ROBO BACK">
+            </form><br>
+            <text>Stop</text>
+            <form action="/roboSTOP">
+                <input type="submit" value="ROBO STOP">
+            </form><br>
+            <text>Vasemmalle</text>
+            <form action="/roboLEFT">
+                <input type="submit" value="ROBO LEFT">
+            </form><br>
+            <text>Oikealle</text>
+            <form action="/roboRIGHT">
+                <input type="submit" value="ROBO RIGHT">
+            </form><br>
+        </body>
+    </html>
+)rawliteral";
+
+void setup() 
+{   
+    WiFi.begin(ssid, password); // Alustaa verkkoyhteyden
+    Serial.begin(115200); // Sarjaliikenne aukaistaan
+    Serial.println("Wifi yhdistyy");
+
+    // Luuppi jossa ollaan, kunnes wifi-yhteys on olemassa
+    while(WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print (".");  
+    }  
+
+    // Ip-osoite välttämätön 
+    Serial.println(WiFi.localIP());
+    server.on("/", handleHTTPRoot); //"http://192.168.68.101/"
+    server.on("/roboGO", handleRoboGo);
+    server.on("/roboBACK", handleRoboBack);
+    server.on("/roboSTOP", handleRoboStop);
+    server.on("/roboLEFT", handleRoboLeft);
+    server.on("/roboRIGHT", handleRoboRight);
+    server.begin();
+
+    delay(5000); // Odotetaan että yhteys muodostuu
+    Wire.begin(); // Alustaa I2C-väylän
+    Motor.begin(I2C_ADDRESS); // Alustaa moottoriohjaimen
+    
+    Serial.println("Kaikki alustettu...");
+}
+
+void loop() 
+{
+    // webbiserveri
+    server.handleClient();
+}
+
+void handleRoboGo()
+{
+    Serial.println("Etiäpäin!");
+    Motor.speed(MOTOR1, 110); // Vas.puoleinen moottori
+    Motor.speed(MOTOR2, 100); // Oikeanpuol. moottori
+    delay(1000);
+    server.send_P(200, "text/html", index_html);
+}
+
+void handleRoboBack()
+{
+    Serial.println("Peruutus!");
+    Motor.speed(MOTOR1, -110); // Vas.puoleinen moottori
+    Motor.speed(MOTOR2, -100); // Oikeanpuol. moottori
+    delay(1000);
+    server.send_P(200, "text/html", index_html);
+}
+
+void handleRoboStop()
+{
+    Serial.println("Stop!");
+    Motor.stop(MOTOR1);
+    Motor.stop(MOTOR2);   
+    server.send_P(200, "text/html", index_html);
+}
+
+void handleRoboLeft()
+{
+    Serial.println("Käännös vasempaan");
+    Motor.speed(MOTOR1, -50);
+    Motor.speed(MOTOR2, 100);
+    delay(1000);
+    server.send_P(200, "text/html", index_html);
+}
+
+void handleRoboRight()
+{
+    Serial.println("Käännös oikeaan");
+    Motor.speed(MOTOR1, 100);
+    Motor.speed(MOTOR2, -50);
+    delay(1000);
+    server.send_P(200, "text/html", index_html);
+}
+
+void handleHTTPRoot()
+{
+  Serial.println("Handle HTTP root");
+  server.send_P(200, "text/html", " index_html");
+}
+```
 
 
 # Linjasensoreiden arvojen selvitys
