@@ -15,4 +15,10 @@ Linjasensorit 2 kpl | SparkFun RedBot Sensor - Line Follower | QRE1113 Analog Li
 Gyroskooppi | Grove - 6-Axis Accelorometer&Gyroscope | v1.0
 Runko | SparkFun micro:bot Kit | Muoviosia yms. sovelletusti 
 
+Lisäksi tarvitaan 9V paristo antamaan virtaa moottoriohjaimelle.
+
+
+⚠️ Varmista, että paristossa on riittävästi virtaa moottoreiden pyörittämiseen.
+
+
 
