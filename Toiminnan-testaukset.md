@@ -107,7 +107,7 @@ void loop() {
     
 }
 ```
-# Robotin ohjaaminen webbiyhteydellä
+# Web-yhteys
 
 ## Yksinkertainen ohjaus selaimen avulla
 
