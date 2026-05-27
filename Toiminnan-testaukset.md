@@ -113,6 +113,7 @@ void loop() {
 
 Html-koodin avulla loin eri toiminnoille selaimeen napit, joilla robotin saa kulkemaan eteen- ja taaksepäin, pysähtymään sekä kääntymään oikealle ja vasemmalle. Wifi-yhteyksiin valitaan oikea olemassa oleva verkko salasanoineen, jolloin selaimen saa auki samassa verkossa olevalla tietokoneella tai älypuhelimella. ESP32 on yhdistetty tietokoneelle USB-kaapelilla ja porttina on COM3.
 
+
 ```C++
 // Kirjastot
 #include <WiFi.h> // verkkoyhteys
