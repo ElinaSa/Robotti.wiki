@@ -10,13 +10,16 @@
 
 [Linjasensorit](https://www.sparkfun.com/sparkfun-redbot-sensor-line-follower.html)
 
-[Gyroskooppi](https://wiki.seeedstudio.com/Grove-6-Axis_AccelerometerAndGyroscope/)
-
 [Random Nerd Tutorials I2C skanneri](https://randomnerdtutorials.com/esp32-i2c-scanner-arduino/)
 
 [Kirjaston tuonti Arduinoon](https://wiki.seeedstudio.com/How_to_install_Arduino_Library/)
 
-[WiFiManager-kirjasto](https://github.com/tzapu/WiFiManager)
+
+[WiFiManager-kirjasto](https://docs.arduino.cc/libraries/wifimanager/)
+
+[Gyroskooppi](https://wiki.seeedstudio.com/Grove-6-Axis_AccelerometerAndGyroscope/)
+
+
 
 
 
