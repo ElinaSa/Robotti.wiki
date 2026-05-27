@@ -1,1 +1,1 @@
-Welcome to the Robotti wiki!
+Tervetuloa Robon omille Wiki-sivuille!
