@@ -1,6 +1,6 @@
 **I2C** eli Inter-Integrated Circuit on sarjaliikenneväylä, jonka avulla mikrokontrollerit (master) ja oheislaitteet (slave) voivat kommunikoida `SDA` (Serial Data) ja `SCL` (Serial Clock) -linjojen kautta. Usean laitteen ohjaamiseen tarvitaan vain kaksi johtoa. Laitteet tunnistetaan yksilöllisen osoitteen (I2C address) perusteella.
 
-# Projektiin käytettyjen laitteiden I2C-osoitteet
+# Laitteiden I2C-osoitteet
 
 | Laite | I2C-osoite |
 |---|---|
