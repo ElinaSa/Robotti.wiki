@@ -113,6 +113,14 @@ void loop() {
 
 Html-koodin avulla loin eri toiminnoille selaimeen napit, joilla robotin saa kulkemaan eteen- ja taaksepäin, pysähtymään sekä kääntymään oikealle ja vasemmalle. Wifi-yhteyksiin valitaan oikea olemassa oleva verkko salasanoineen, jolloin selaimen saa auki samassa verkossa olevalla tietokoneella tai älypuhelimella. ESP32 on yhdistetty tietokoneelle USB-kaapelilla ja porttina on COM3.
 
+Älypuhelimen selaimella ohjattaessa tarkista nämä:
+* Hotspot ja Bluetooth ovat päällä puhelimessa.
+* Puhelimen asetuksissa on valittu 2.4 GHz verkko. ESP32 ei tue 5 GHz verkkoja.
+* Tietokone, jolla Arduino IDE pyörii, näkyy puhelimen yhdistetyissä laitteissa.
+* Tietokoneen verkoksi on valittu puhelimen verkko.
+
+Koska ESP32 vaatii toimiakseen paljon virtaa erityisesti WiFi-yhteyttä muodostaessa, varmista myös, että virtalähde (ja USB-johto) antaa vähintään 500 mA - 1000 mA virtaa. USB-portillakin voi olla merkitystä.
+
 
 ```C++
 // Kirjastot
