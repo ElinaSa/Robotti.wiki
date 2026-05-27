@@ -256,6 +256,10 @@ void handleHTTPRoot()
 }
 ```
 
+Ohjausnapit selaimessa näyttävät tältä:
+
+<img width="520" height="397" alt="image" src="https://github.com/user-attachments/assets/bfe7956d-f948-48a4-be14-2e4cfbd96c2f" />
+
 
 # Linjasensoreiden arvojen selvitys
 
