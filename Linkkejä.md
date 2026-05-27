@@ -16,6 +16,8 @@
 
 [Kirjaston tuonti Arduinoon](https://wiki.seeedstudio.com/How_to_install_Arduino_Library/)
 
+[WiFiManager-kirjasto](https://github.com/tzapu/WiFiManager)
+
 
 
 
