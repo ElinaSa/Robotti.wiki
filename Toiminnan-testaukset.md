@@ -320,4 +320,53 @@ oikea pin 33| musta 3 | 19 arvoa | 3856 | 3953
 oikea pin 33| musta 4 | 19 arvoa | 3865 | 3888
 oikea pin 33| musta 5 | 19 arvoa | 3822 | 3911
 
+# Linjasensoreiden käyttö pysähtymiseen
+
+Jotta robotin saa pidettyä rajatulla alueella, tehdään koodi, jonka avulla tyyppi saadaan pysähtymään kun raja tulee vastaan. 
+
+Alueen raja on musta, jolloin sensoreiden arvo kulkiessa tulee olla pienempi kuin edellä testissä saadut mustan arvot ja kun vastaan tule raja-arvon ylittävä kohta, robotti pysähtyy.
+
+```C
+#include <Wire.h>
+
+#include "Grove_I2C_Motor_Driver.h" 
+
+#define I2C_ADDRESS 0x0f /* Grove I2C Motor Driver */
+
+int lineSensor1 = 27; // Vasen linjasensori
+int lineSensor2 = 33; // Oikea linjasensori
+
+void setup() {   
+    Serial.begin(115200); // Sarjaliikenne aukaistaan
+    delay(5000); // Odotetaan että yhteys muodostuu
+    Wire.begin(); // Alustaa I2C-väylän
+    Motor.begin(I2C_ADDRESS); // Alustaa moottoriohjaimen
+    pinMode(lineSensor1, INPUT); // Vasen linjasensori
+    pinMode(lineSensor2, INPUT); // Oikea linjasensori
+}
+
+void loop() {
+    int leftData = analogRead(lineSensor1); 
+    int rightData = analogRead(lineSensor2);
+    Serial.println(leftData);
+    Serial.println(rightData);
+
+    // Jos molemmat sensorit näkevät valkoista, mennään suoraan
+    if (leftData <3000, rightData <3000) {      
+        Motor.speed(MOTOR1, 110);
+        Motor.speed(MOTOR2, 100);
+        delay(100);
+    }
+    // Jos molemmat sensorit näkevät mustaa, pysähdytään
+    if (leftData >3500, rightData >3500) {  
+        Motor.stop(MOTOR1);
+        Motor.stop(MOTOR2);
+    }
+
+    delay(50);
+     
+}
+
+```
+
 
